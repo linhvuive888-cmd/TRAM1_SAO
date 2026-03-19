@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trạm 1: Dấu Ấn Lịch Sử</title>
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --accent-yellow: #ffeb3b;
+            --color-q1: #e74c3c;
+            --color-q2: #f39c12;
+            --color-q3: #2ecc71;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #222;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh;
+        }
+
+        .game-container {
+            width: 100%; max-width: 450px; height: 95vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://mia.vn/media/uploads/blog-du-lich/cau-hien-luong-phuc-dung-1754296893.jpg');
+            background-size: cover; background-position: center;
+            position: relative; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            border: 3px solid rgba(255,255,255,0.2);
+            display: flex; flex-direction: column;
+        }
+
+        .header {
+            color: white; text-align: center;
+            padding: 20px 15px 10px 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.9);
+        }
+
+        .requirement {
+            font-size: 0.85rem; font-style: italic; color: #eee;
+            margin-top: 8px; line-height: 1.3; text-align: center;
+            background: rgba(0, 0, 0, 0.4); padding: 10px; border-radius: 10px;
+        }
+
+        .instruction {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 10px 15px; padding: 15px;
+            border-radius: 12px; font-size: 1rem; color: #222;
+            line-height: 1.4; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-left: 8px solid var(--primary-blue);
+            z-index: 1; /* Đảm bảo hướng dẫn nằm dưới nút nhưng không bị đè chữ */
+        }
+
+        /* Khu vực chứa các nút để không bị đè lên trên */
+        .nodes-area {
+            flex-grow: 1;
+            position: relative;
+            width: 100%;
+        }
+
+        .quest-node {
+            position: absolute; width: 70px; height: 70px;
+            background: var(--accent-yellow); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-weight: bold; font-size: 1.8rem; cursor: pointer;
+            box-shadow: 0 0 20px var(--accent-yellow);
+            animation: pulse 2s infinite;
+            border: 4px solid white; color: #333;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 235, 59, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(255, 235, 59, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 235, 59, 0); }
+        }
+
+        /* Tọa độ nút tính từ khu vực nodes-area */
+        #node1 { top: 10%; left: 15%; }
+        #node2 { top: 35%; right: 15%; }
+        #node3 { bottom: 20%; left: 40%; }
+
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 100;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+
+        .modal-content {
+            background: white; width: 100%; max-width: 350px;
+            border-radius: 15px; overflow: hidden; text-align: left;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .q-header { padding: 12px 20px; color: white; font-weight: bold; font-size: 1.2rem; }
+        .bg-red { background-color: var(--color-q1); }
+        .bg-orange { background-color: var(--color-q2); }
+        .bg-green { background-color: var(--color-q3); }
+
+        .q-body { padding: 25px 20px; font-size: 1.15rem; line-height: 1.6; color: #333; font-weight: 500; }
+        .text-highlight { color: #e74c3c; font-weight: bold; }
+
+        .close-area { text-align: center; padding-bottom: 20px; }
+        .close-btn {
+            background: #333; color: white; border: none;
+            padding: 10px 30px; border-radius: 25px; font-weight: bold; cursor: pointer;
+        }
+
+        .footer-note {
+            padding: 15px 0; width: 100%; color: white;
+            font-size: 0.8rem; text-align: center;
+            background: rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <div class="header">
+        <h1 style="margin:0; font-size: 1.8rem;">MẬT THƯ ★</h1>
+        <p style="margin-top:5px; font-weight: bold; color: var(--accent-yellow); margin-bottom: 0;">TRẠM 1 – DẤU ẤN LỊCH SỬ (15 điểm)</p>
+        <div class="requirement">
+            <b>Yêu cầu:</b> Mỗi đội sẽ trả lời 3 câu hỏi liên quan đến lịch sử Đoàn, tổ chức Đoàn trong nhà trường, khẩu hiệu và truyền thống thanh niên; Lần lượt nhập đáp án của từng câu hỏi lên App để hoàn thành trạm 1 + Nhận manh mối 1.
+        </div>
+    </div>
+
+    <div class="instruction">
+        <b>Chào các bạn!</b> Bức tranh này ẩn giấu nhiều bí mật của Đoàn ta. Hãy chạm tay vào các <b>Huy hiệu lấp lánh</b> để tìm câu hỏi nhé!
+    </div>
+
+    <div class="nodes-area">
+        <div class="quest-node" id="node1" onclick="showQuest(1)">1</div>
+        <div class="quest-node" id="node2" onclick="showQuest(2)">2</div>
+        <div class="quest-node" id="node3" onclick="showQuest(3)">3</div>
+    </div>
+
+    <div class="footer-note">Đoàn trường THPT Đakrông - Khơi nguồn giấc mơ số</div>
+</div>
+
+<div class="modal" id="questModal">
+    <div class="modal-content">
+        <div id="modalHeader" class="q-header"></div>
+        <div class="q-body" id="questText"></div>
+        <div class="close-area">
+            <button class="close-btn" onclick="closeModal()">ĐÃ HIỂU</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = {
+        1: {
+            title: "Câu 1 (5 điểm).",
+            class: "bg-red",
+            text: 'Nếu được yêu cầu bắt nhịp cho cả trường cùng hát vang bài ca chính thức của Đoàn, bạn sẽ xướng tên ca khúc nào mang những nốt nhạc rực lửa đó? (Ghi in hoa) '
+        },
+        2: {
+            title: "Câu 2 (5 điểm).",
+            class: "bg-orange",
+            text: 'Bên cạnh Bí thư luôn có những người đồng hành tâm huyết. Bạn có biết họ tên đầy đủ của Phó Bí thư Đoàn trường mình không? (Ghi in hoa)'
+        },
+        3: {
+            title: "Câu 3 (5 điểm).",
+            class: "bg-green",
+            text: 'Câu nói đầy sức mạnh "Đâu cần thanh niên có, đâu khó có thanh niên" vốn là lời nhắn nhủ tâm huyết mà ai đã dành tặng cho thế hệ trẻ chúng ta? (Ghi in hoa)'
+        }
+    };
+
+    function showQuest(num) {
+        const q = questions[num];
+        const header = document.getElementById('modalHeader');
+        header.innerText = q.title;
+        header.className = 'q-header ' + q.class;
+        document.getElementById('questText').innerHTML = q.text;
+        document.getElementById('questModal').style.display = 'flex';
+    }
+
+    function closeModal() { document.getElementById('questModal').style.display = 'none'; }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById('questModal');
+        if (event.target == modal) { closeModal(); }
+    }
+</script>
+
+</body>
+</html>
